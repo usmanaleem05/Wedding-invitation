@@ -1,23 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_WEDDING_CONFIG } from '../config/weddingConfig';
+import { WEDDING_CONFIG } from '../config/weddingConfig';
 import {
   buildGoogleMapsEmbedUrl,
   buildIcsCalendarContent,
-  buildWhatsAppRsvpUrl,
   extractCoordsFromMapsUrl,
   formatBrideDisplay,
   formatGroomFatherLine,
   formatWeddingDate,
   formatWeddingTime,
   getKarachiCountdown,
-  normalizeWhatsAppDigits,
-  validateWeddingConfig,
+  resolvePalette,
 } from './weddingLogic';
 
 test('formatWeddingDate formats YYYY-MM-DD accurately without UTC day shift', () => {
   assert.equal(formatWeddingDate('2027-01-21', 'long'), '21 January 2027');
   assert.equal(formatWeddingDate('2027-01-21', 'short-with-day'), '01/21/2027, Thursday');
+  assert.equal(formatWeddingDate('2027-01-21', 'full'), 'Thursday, 21 January 2027');
 });
 
 test('formatWeddingTime converts 24h time to 12h clock', () => {
@@ -46,9 +45,8 @@ test('extractCoordsFromMapsUrl parses @lat,lng and builds embed URL', () => {
   assert.deepEqual(extractCoordsFromMapsUrl(url), { lat: 24.910623, lng: 67.0354857 });
   assert.equal(
     buildGoogleMapsEmbedUrl(url),
-    'https://maps.google.com/maps?q=24.910623,67.0354857&z=16&output=embed',
+    'https://maps.google.com/maps?q=24.910623,67.0354857&output=embed',
   );
-  // Fallback when empty
   assert.deepEqual(extractCoordsFromMapsUrl(''), { lat: 24.910623, lng: 67.0354857 });
 });
 
@@ -60,51 +58,35 @@ test('formatBrideDisplay preserves Daughter of prefix', () => {
 
 test('formatGroomFatherLine formats S/O line and (Late) suffix', () => {
   assert.equal(
-    formatGroomFatherLine('Muhammad Mehmood', true),
-    'S/O Muhammad Mehmood (Late)',
+    formatGroomFatherLine('Mehmood Ahmed', true),
+    'S/O Mehmood Ahmed (Late)',
   );
   assert.equal(
     formatGroomFatherLine('Muhammad Aleem', false),
     'S/O Muhammad Aleem',
   );
   assert.equal(
-    formatGroomFatherLine('S/O Muhammad Mehmood', true),
-    'S/O Muhammad Mehmood (Late)',
+    formatGroomFatherLine('S/O Mehmood Ahmed', true),
+    'S/O Mehmood Ahmed (Late)',
   );
   assert.equal(formatGroomFatherLine('', true), '');
 });
 
-test('validateWeddingConfig passes for defaults and catches missing required fields', () => {
-  assert.deepEqual(validateWeddingConfig(DEFAULT_WEDDING_CONFIG), {});
-
-  const invalid = {
-    ...DEFAULT_WEDDING_CONFIG,
-    couple1: { ...DEFAULT_WEDDING_CONFIG.couple1, groomName: '' },
-    extras: { ...DEFAULT_WEDDING_CONFIG.extras, passwordProtection: true },
-    password: '',
-    googleMapsLink: 'not-a-url',
-  };
-  const errors = validateWeddingConfig(invalid);
-  assert.ok(errors['couple1.groomName']);
-  assert.ok(errors.password);
-  assert.ok(errors.googleMapsLink);
-});
-
 test('buildIcsCalendarContent converts 9:00 PM PKT to 16:00 UTC and puts Naveed first', () => {
-  const ics = buildIcsCalendarContent(DEFAULT_WEDDING_CONFIG);
+  const ics = buildIcsCalendarContent(WEDDING_CONFIG);
   assert.ok(ics.includes('BEGIN:VCALENDAR'));
   assert.ok(ics.includes('DTSTART:20270121T160000Z'));
-  assert.ok(ics.includes('Naveed Ahmed (S/O Muhammad Mehmood (Late)) weds Daughter of Muhammad Aleem'));
+  assert.ok(ics.includes('Two Hearts\\, One Celebration — Barat and Walima'));
+  assert.ok(ics.includes('Naveed Ahmed (S/O Mehmood Ahmed (Late)) weds Daughter of Muhammad Aleem'));
   assert.ok(ics.includes('Talha Aleem (S/O Muhammad Aleem) weds Daughter of Muhammad Ajaz (Late)'));
 });
 
-test('normalizeWhatsAppDigits and buildWhatsAppRsvpUrl format Pakistani numbers properly', () => {
-  assert.equal(normalizeWhatsAppDigits('0300-1234567'), '923001234567');
-  assert.equal(normalizeWhatsAppDigits('+92 321 7654321'), '923217654321');
-  const waUrl = buildWhatsAppRsvpUrl(
-    { ...DEFAULT_WEDDING_CONFIG, whatsappNumber: '+92 300 1112233' },
-    { attendingFor: 'Both', name: 'Usman', guests: 3, message: 'Mubarak!' },
-  );
-  assert.ok(waUrl.startsWith('https://wa.me/923001112233?text='));
-  assert.ok(decodeURIComponent(waUrl).includes('Guests: 3'));
+test('WEDDING_CONFIG uses Royal Plum and Pearl theme and /nasheed.mp3 at 40% volume', () => {
+  const palette = resolvePalette(WEDDING_CONFIG);
+  assert.equal(WEDDING_CONFIG.paletteId, 'plum-pearl');
+  assert.equal(palette.bg, '#120B0E');
+  assert.equal(palette.ink, '#F6EEE3');
+  assert.equal(palette.accent, '#D9B76A');
+  assert.equal(WEDDING_CONFIG.musicPath, '/nasheed.mp3');
+  assert.equal(WEDDING_CONFIG.musicVolume, 0.4);
 });

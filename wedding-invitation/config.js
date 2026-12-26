@@ -27,7 +27,7 @@ window.WEDDING_CONFIG = {
     id: "couple1",
     sectionLabel: "Couple 1: Your sister (Left)",
     groomName: "Naveed Ahmed",
-    groomFatherName: "Muhammad Mehmood",
+    groomFatherName: "Mehmood Ahmed",
     groomFatherLate: true,
     brideDisplay: "Daughter of Muhammad Aleem",
     brideFatherLate: false,
