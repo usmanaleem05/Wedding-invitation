@@ -1,0 +1,6 @@
+{
+  "name": "Two Hearts, One Celebration",
+  "description": "A two-step double wedding invitation builder and single-page celebration website honoring two couples together in one joyous event.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,151 @@
+/* Two Hearts, One Celebration — Standalone Styles */
+
+:root {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-calligraphy: "Amiri", "Scheherazade New", Georgia, serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Amiri", serif;
+  --inv-accent: #9e7b34;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #0b0f13;
+  color: #f3f1ed;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  outline-color: var(--inv-accent, #c8a25a);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-calligraphy {
+  font-family: var(--font-calligraphy);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.15;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes slowFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bismillahGlowFade {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slow-fade {
+  animation: slowFadeIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bismillah {
+  animation: bismillahGlowFade 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out both;
+}
+
+.bismillah-glow {
+  text-shadow:
+    0 0 28px rgba(212, 175, 106, 0.38),
+    0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.welcome-exit {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Custom subtle dark date/time picker icons in the Edit Details panel */
+.dark-form input[type="date"]::-webkit-calendar-picker-indicator,
+.dark-form input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) sepia(0.2) saturate(0.8);
+  cursor: pointer;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-slow-fade,
+  .animate-bismillah,
+  .animate-fade-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

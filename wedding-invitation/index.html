@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Two Hearts, One Celebration — Double Wedding Invitation</title>
+    <meta
+      name="description"
+      content="A double wedding invitation for two couples celebrating together on one blessed evening."
+    />
+    <meta property="og:title" content="Two Hearts, One Celebration — Double Wedding Invitation" />
+    <meta
+      property="og:description"
+      content="Join us in celebrating two joyous unions on Thursday, 21 January 2027 at Al Hammad Banquet, Karachi."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN (no build step required) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Background Nasheed Audio (relative path works offline and on any host) -->
+    <audio id="bg-music" src="assets/nasheed.mp3" loop preload="none"></audio>
+
+    <!-- Invitation Root -->
+    <div id="invitation-root"></div>
+
+    <!-- Welcome Screen Overlay -->
+    <div id="welcome-root"></div>
+
+    <!-- Floating Music Control -->
+    <div id="music-control-root"></div>
+
+    <!-- Edit Details Modal -->
+    <div id="editor-root"></div>
+
+    <!-- Editable configuration & application logic -->
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
